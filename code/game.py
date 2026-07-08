@@ -2,18 +2,25 @@
 # -*- coding: utf-8 -*-
 import pygame
 
-from code.Cont import WIND_WIDTH, WIN_HEIGHT
+from code.const import WIND_WIDTH, WIND_HEIGHT, MENU_OPTION
+from code.level import Level
 from code.menu import Menu
 
 class Game:
     def __init__(self):
         pygame.init()
-        self.window = pygame.display.set_mode(size=(WIND_WIDTH, WIN_HEIGHT))
+        self.window = pygame.display.set_mode(size=(WIND_WIDTH, WIND_HEIGHT))
 
     def run(self):
         while True:
             menu = Menu(self.window)
-            menu.run()
-            pass
+            menu_return = menu.run()
 
-
+            if menu_return in [MENU_OPTION[0], MENU_OPTION[1], MENU_OPTION[2]]:
+                level = Level(self.window, "Level1", menu_return)
+                level_return = level.run()
+            elif menu_return == MENU_OPTION[4]:
+                pygame.quit()
+                quit()
+            else:
+                pass
